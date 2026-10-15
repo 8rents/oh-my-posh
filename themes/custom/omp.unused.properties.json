@@ -1,0 +1,168 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "leading_diamond": "<white>\u250f</>",
+      "segments": [
+        {
+          "foreground": "white",
+          "options": {
+            "time_format": "Tuesday September 15th @ 9:38 PM PST"
+          },
+          "style": "diamond",
+          "template": "[<white>\uf073</> <yellow> {{ .CurrentDate | date .Format }}</>]",
+          "type": "time"
+        },
+        {
+          "foreground": "magenta",
+          "style": "plain",
+          "template": "[<white>\ueb99</> {{ .Shell }} :: <white>\uf108</> {{ .HostName }}]",
+          "type": "session"
+        },
+        {
+          "foreground": "cyan",
+          "style": "diamond",
+          "template": "[<white>\ue266</> RAM: {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB]",
+          "type": "sysinfo"
+        },
+        {
+          "foreground": "cyan",
+          "foreground_templates": [
+            "{{if eq \"Charging\" .State.String}}#40c4ff{{end}}",
+            "{{if eq \"Discharging\" .State.String}}#ff5722{{end}}",
+            "{{if eq \"Full\" .State.String}}#4caf50{{end}}"
+          ],
+          "options": {
+            "charged_icon": "<white>\ue22f</> ",
+            "charging_icon": "\ueb2d ",
+            "discharging_icon": "<blue>\uf244</> "
+          },
+          "style": "plain",
+          "template": "[{{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}\uf295]",
+          "type": "battery"
+        },
+        {
+          "foreground": "yellow",
+          "options": {
+            "style": "dallas",
+            "threshold": 0
+          },
+          "style": "diamond",
+          "template": "[<white>\uf252</> {{ .FormattedMs }}s]",
+          "type": "executiontime"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<magenta>\u2523</>",
+      "segments": [
+        {
+          "foreground": "magenta",
+          "style": "diamond",
+          "template": "[<white>\uebd8</> Subscription: <yellow>{{ .Name }}</>]",
+          "type": "az"
+        },
+        {
+          "foreground": "magenta",
+          "style": "diamond",
+          "template": "[<white>\uebd8</> Azure Developer CLI Environment: <yellow>{{ .DefaultEnvironment  }}</> :: <blue>{{ .Version }}</>]",
+          "type": "azd"
+        },
+        {
+          "foreground": "magenta",
+          "style": "diamond",
+          "template": "[<white>\uf270</> <cyan>{{ .Profile }}</>{{if .Region}}@<yellow>{{ .Region }}</>{{ end }}]",
+          "type": "aws"
+        },
+        {
+          "foreground": "cyan",
+          "style": "diamond",
+          "template": "[<white>\uf1a0</> <yellow>{{ .Project }}</> :: <yellow>{{.Account}}</>]",
+          "type": "gcp"
+        },
+        {
+          "foreground": "magenta",
+          "style": "diamond",
+          "template": "[<white>\udb84\udcfe</> <yellow>{{.Context}}</>{{if .Namespace}} :: <yellow>{{.Namespace}}</>{{end}}]",
+          "type": "kubectl"
+        },
+        {
+          "foreground": "green",
+          "style": "diamond",
+          "template": "[{{ if .Error }}{{ .Error }}{{ else }}{{ if .Name }}<white>\uf487</> {{ .Name }}{{ end }}{{ if .Target }} {{ .Target }}{{ end }}{{ end }}]",
+          "type": "project"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<yellow>\u2523</>",
+      "segments": [
+        {
+          "foreground": "yellow",
+          "options": {
+            "style": "full"
+          },
+          "style": "diamond",
+          "template": "[<white>\uf115</> <cyan>{{ .Path }}</>]",
+          "type": "path"
+        },
+        {
+          "foreground": "magenta",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "[<white>{{ .UpstreamIcon }} </>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <white>\uf044</> {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <white>\uf046</> {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} <white>\ueb4b</> {{ .StashCount }}{{ end }}]",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<yellow>\u2514\u2500</>",
+      "segments": [
+        {
+          "style": "diamond",
+            "template": "<yellow>[#]</>",
+          "type": "root"
+        },
+        {
+          "foreground": "magenta",
+          "style": "diamond",
+          "template": "[<white>\uea6c</> Error, check your command]",
+          "type": "status"
+        },
+        {
+          "style": "diamond",
+          "template": ">",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "secondary_prompt": {
+    "background": "transparent",
+    "template": " "
+  },
+  "valid_line": {
+    "background": "transparent",
+    "template": "> "
+  },
+  "error_line": {
+    "background": "transparent",
+    "template": "<red>\uea87</> "
+  },
+  "version": 4
+}

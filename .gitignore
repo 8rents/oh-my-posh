@@ -1,0 +1,5 @@
+# oh my posh git excludes
+# =======================
+
+# Premade themes folder. Symlink to:  ../../../../usr/share/oh-my-posh/themes
+themes/lib
