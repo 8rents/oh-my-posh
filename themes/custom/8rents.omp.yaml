@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
+
+valid_line:
+    template: '> '
+    background: transparent
+secondary_prompt:
+    template: ' '
+    background: transparent
+error_line:
+    template: '<red></> '
+    background: transparent
+upgrade:
+    source: cdn
+    interval: 168h
+    auto: false
+    notice: false
+blocks:
+    - type: prompt
+      alignment: left
+      leading_diamond: <lightBlack>┏</>
+      segments:
+        - template: '<lightBlack>[</>RAM: {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB<lightBlack>]'
+          foreground: cyan
+          type: sysinfo
+          style: diamond
+        - options:
+            charged_icon: '<white></> '
+            charging_icon: ' '
+            discharging_icon: '<blue></> '
+          template: '[{{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}]'
+          foreground: cyan
+          type: battery
+          style: plain
+          foreground_templates:
+            - '{{if eq "Charging" .State.String}}#40c4ff{{end}}'
+            - '{{if eq "Discharging" .State.String}}#ff5722{{end}}'
+            - '{{if eq "Full" .State.String}}#4caf50{{end}}'
+        - options:
+            style: dallas
+            threshold: 0
+          template: '[<white> {{ .FormattedMs }}s</>]'
+          foreground: lightBlack
+          type: executiontime
+          style: diamond
+    - type: prompt
+      alignment: left
+      leading_diamond: <magenta>┣</>
+      segments:
+        - template: '[<white></> Subscription: <lightBlack>{{ .Name }}</>]'
+          foreground: magenta
+          type: az
+          style: diamond
+        - template: '[<white></> Azure Developer CLI Environment: <lightBlack>{{ .DefaultEnvironment  }}</> :: <blue>{{ .Version }}</>]'
+          foreground: magenta
+          type: azd
+          style: diamond
+        - template: '[<white></> <cyan>{{ .Profile }}</>{{if .Region}}@<lightBlack>{{ .Region }}</>{{ end }}]'
+          foreground: magenta
+          type: aws
+          style: diamond
+        - template: '[<white></> <lightBlack>{{ .Project }}</> :: <lightBlack>{{.Account}}</>]'
+          foreground: cyan
+          type: gcp
+          style: diamond
+        - template: "[<white>\U000F10FE</> <lightBlack>{{.Context}}</>{{if .Namespace}} :: <lightBlack>{{.Namespace}}</>{{end}}]"
+          foreground: magenta
+          type: kubectl
+          style: diamond
+        - template: '[{{ if .Error }}{{ .Error }}{{ else }}{{ if .Name }}<white></> {{ .Name }}{{ end }}{{ if .Target }} {{ .Target }}{{ end }}{{ end }}]'
+          foreground: green
+          type: project
+          style: diamond
+      newline: true
+    - type: prompt
+      alignment: left
+      leading_diamond: <lightBlack>┣</>
+      segments:
+        - options:
+            style: full
+          template: '[<magenta>{{ .HostName }}:</><cyan>{{ .Path }}</>]'
+          foreground: lightBlack
+          type: path
+          style: diamond
+        - options:
+            fetch_status: true
+            fetch_upstream_icon: true
+          template: ' <white>{{ .UpstreamIcon }} </>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <white></> {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed)rl }} |{{ end }}{{ if .Staging.Changed }} <white></> {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} <white></> {{ .StashCount }}{{ end }} '
+          foreground: magenta
+          type: git
+          style: plain
+      newline: true
+    - type: prompt
+      alignment: left
+      leading_diamond: <lightBlack>└─</>
+      segments:
+        - template:  <lightBlack>{{ .Shell }}-#</>
+          type: root
+          style: diamond
+        - template: '<lightRed>error</><white>-</>'
+        #- template: 'error<white>-</>'
+          foreground: Red
+          # background: lightMagenta
+          type: status
+          style: diamond
+        - template: <lightBlack>{{ .Shell }}-></>
+          type: text
+          style: diamond
+      newline: true
+version: 4
+final_space: true
