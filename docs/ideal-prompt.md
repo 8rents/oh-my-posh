@@ -9,7 +9,8 @@
 ```
  _________________________________________________________________________
 
-Time | Command Speed | RAM | CPU | Battery 
+Time | Command Speed
+
 user@host:/full/directory/path
 env/containers | programmimg language | git status
 
@@ -50,13 +51,13 @@ Blank line followed by Shell name followed by emoji `>`. Emoji will be different
 
 Show only horizontal rule seperating each previous command.
 
-#### If previous command was error 
+#### If previous command was error
 
 
 Do not display new prompt until enter has been pressed. Show a red x in place of the prompt character.
 
 
-#### If Previous command was not an error 
+#### If Previous command was not an error
 
 Show Time, Command Speed then another horizontal rule and new prompt line. If there wad feedback show it within the previous horizontal rule section.
 
@@ -68,18 +69,24 @@ Show Time, Command Speed then another horizontal rule and new prompt line. If th
 The following example shows root running zsh with a sucessful commamd followed by an error command followed by standard root prompt.
 
 ```
-  ---------------------------------------------------------------------
-  2026-10-02 11:23:11pm | 0.3s 
+---------------------------------------------------------------------
+2026-10-02 11:23:11pm | 0.3s
 
-  ---------------------------------------------------------------------
-  2026-10-02 11:24:24pm | 0.2s | ❌ unknown command
+---------------------------------------------------------------------
+2026-10-02 11:24:24pm | 0.2s | ❌ unknown command
 
-┏----------------------------------------------------------------------
-| 2026-10-02 11:25:40 | .12s | 3.32gb/4gb | 1.2ghz | 99% BAT 
-| node.js | docker |  main ≡  ?3 ~2 |
-| ssh | brent@Android | ~/dotfiles/ohmyposh/docs    
-| 
-|-zsh-> 
+---------------------------------------------------------------------
+2026-10-02 11:25:40 | .12s | 3.32gb/4gb | 1.2ghz | 99% BAT
+node.js | docker |  main ≡  ?3 ~2 |
+ssh | brent@Android | ~/dotfiles/ohmyposh/docs
+zsh >
+```
 
+```
+																last command time
+___________________________________________________________________________________
 
+SSH | user @ host : full/directory/path									containers
+																		git status
+zsh >
 ```
